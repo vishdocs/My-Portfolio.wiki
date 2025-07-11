@@ -40,14 +40,147 @@ There are no direct functions in this example, but Filter = 54467 implies refere
 | **Functions**           | No explicit functions available in this example.                                                                                                                     |
 | **Word Stemming**       | No automatic word stemming is applied.   
 
-| **Indicator**         | **Meaning**                       | **Description**                                                                                                                                                        |
-| --------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Green Tick**        | Valid Query                       | \- The query is syntactically correct.
+| Indicator      | Meaning             | Description |
+|----------------|---------------------|-------------|
+| Green Tick     | Valid Query         | - The query is syntactically correct.<br>- Jira successfully parsed the query and it is ready to be executed. |
+| Red Error Message | Invalid Query     | - There is a syntax or logical error in the query.<br>- Jira cannot process the query until the error is fixed. |
+| Warning Icon   | Potential Issue (but still valid) | - The query is valid but may not return the expected results.<br>- It often indicates suboptimal use of the query (e.g., deprecated fields or inefficient conditions). |
 
-\- Jira successfully parsed the query and it is ready to be executed.                                                          |
-| **Red Error Message** | Invalid Query                     | \- There is a syntax or logical error in the query.
+**Detailed Explanation**
+**JQL**: A simple query in JQL (also known as a “clause”) consists of a field, followed by an operator, followed by one or more values or functions.
+**Fields**: Criteria that you use to filter and search for issues.
 
-\- Jira cannot process the query until the error is fixed.                                                        |
-| **Warning Icon**      | Potential Issue (but still valid) | \- The query is valid but may not return the expected results.
+| Assignee         |
+| ---------------- |
+| Affected version |
+| Attachments      |
+| Comment          |
+| Component        |
+| Created          |
+| Creator          |
+| Description      |
+| Due              |
+| Epic link        |
+| Filter           |
+| Fix version      |
+| Issue key        |
+| Labels           |
+| Last viewed      |
+| Priority         |
+| Project          |
+| Reporter         |
+| Resolved         |
+| Sprint           |
+| Status           |
+| Summary          |
+| Text             |
+| Time spent       |
+| Voter            |
+| Watcher          |
+| Custom field     |
 
-\- It often indicates suboptimal use of the query (e.g., deprecated fields or inefficient conditions). |
+**Operators**: Used to refine searches by defining relationships between fields and their values.
+
+| \=         |
+| ---------- |
+| \>         |
+| \>=        |
+| ~          |
+| in         |
+| is         |
+| was        |
+| was in     |
+| changed    |
+| !=         |
+| <          |
+| <=         |
+| !~         |
+| not in     |
+| is not     |
+| was not    |
+| was not in |
+
+**Functions**: Reusable chunks of logic to simplify querying, such as pulling filters or dates. In this case, there are no direct functions, but Filter = 54467 implies referencing a saved filter functionally.
+
+| startOfDay()/Week/Month/Year | Time   |
+| ---------------------------- | ------ |
+| endOfDay()/Week/Month/Year   | Time   |
+| lastLogin()                  | Time   |
+| now()                        | Time   |
+| currentLogin()               | Time   |
+| currentUser()                | People |
+| membersOf()                  | People |
+| issueHistory()               | Issue  |
+| openSprints()                | Issue  |
+| watchedIssues()              | Issue  |
+| myApproval()                 | Issue  |
+| myPending()                  | Issue  |
+
+**Reserved Characters**:
+| space (" ") | Represents a space character (" ")                      |
+| ----------- | ------------------------------------------------------- |
+| +           | Addition operator                                       |
+| .           | Decimal point or object property access                 |
+| ,           | Comma, used for separation                              |
+| ;           | Semicolon, used to separate statements                  |
+| ?           | Question mark                                           |
+| \`          | \`                                                      |
+| \*          | Multiplication operator or wildcard                     |
+| /           | Division operator                                       |
+| %           | Modulus operator                                        |
+| ^           | Exponentiation operator                                 |
+| $           | Represents end of a string or currency                  |
+| #           | Hash or comment symbol                                  |
+| @           | At symbol, often used in email addresses or annotations |
+| [           | Opening square bracket                                  |
+| ]           | Closing square bracket                                  |
+
+**Reserved words**:
+| a     |
+| ----- |
+| and   |
+| are   |
+| as    |
+| at    |
+| be    |
+| but   |
+| by    |
+| for   |
+| if    |
+| in    |
+| into  |
+| is    |
+| it    |
+| no    |
+| not   |
+| of    |
+| on    |
+| or    |
+| s     |
+| such  |
+| t     |
+| that  |
+| the   |
+| their |
+| then  |
+| there |
+| these |
+| they  |
+| this  |
+| to    |
+| was   |
+| will  |
+| with  |
+
+**Term modifiers**: Refine search terms further, allowing you to control how terms are matched in queries.
+| Wildcard search  | Replace single character with ?                                  | e.g. te?t                         |
+| ---------------- | ---------------------------------------------------------------- | --------------------------------- |
+| Wildcard search  | Replace multiple characters with \*                              | e.g. win\*                        |
+| Proximity search | Add ~ and a number to the end of a phrase in quotes              | e.g. text ~ '"Atlassian jira"~10' |
+| Fuzzy search     | Add ~ to the end of a single term                                | e.g. roam~                        |
+| Boost term       | Add ^ with a boost factor (a number) to the end of a search term | e.g. atlassian^4 jira             |
+
+To Learn more, Refer visit [Atlassian Site](https://docs.atlassian.com/advanced-searching)
+
+
+
